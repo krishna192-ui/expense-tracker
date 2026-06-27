@@ -1,0 +1,608 @@
+/* ==========================================================================
+   1. Base Styling & Resets
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.25px;
+}
+
+body {
+    background: linear-gradient(135deg, #cbdcff 0%, #b2cbfa 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #111111;
+}
+
+.phone-container {
+    background-color: #e4eff5;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 36px;
+    padding: 24px 16px;
+    box-shadow: 0 25px 60px rgba(12, 26, 54, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ==========================================================================
+   2. Universal Component Elements
+   ========================================================================== */
+.finance-card {
+    background-color: #f1f7fa;
+    border-radius: 24px;
+    padding: 18px 16px;
+    box-shadow: 
+        inset 1px 1px 2px rgba(255, 255, 255, 0.9),
+        0 6px 16px rgba(150, 175, 195, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2b3a4a;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+
+.header-action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Uniform design language color variants across app segments */
+.add-button {
+    background: #00e68a;
+    color: #003620;
+    border: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 230, 138, 0.2);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.add-button:hover {
+    background: #00ff99;
+    transform: translateY(-1px);
+}
+
+.add-button:active { 
+    transform: scale(0.95); 
+}
+
+.edit-toggle-btn {
+    background: transparent;
+    border: 1px solid #cbdce5;
+    color: #556a80;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-toggle-btn:hover {
+    background-color: rgba(0,0,0,0.03);
+    border-color: #a3bdcc;
+}
+
+.edit-toggle-btn.mode-active {
+    background-color: #cbdce5;
+    color: #1e2a38;
+}
+
+.edit-toggle-btn.mode-danger {
+    background-color: #e02d2d;
+    color: #ffffff;
+    border-color: #e02d2d;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(224, 45, 45, 0.25);
+}
+
+/* --- Lists View Track Mechanics --- */
+.scrollable-list-wrapper {
+    max-height: 220px; 
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding-right: 2px;
+}
+
+.scrollable-list-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+
+.scrollable-list-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollable-list-wrapper::-webkit-scrollbar-thumb {
+    background: #cbdce5;
+    border-radius: 10px;
+}
+
+.value-green, .amount-green { color: #00964a; font-weight: 700; }
+.amount-red { color: #e02d2d; font-weight: 700; }
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   3. Header & Search Mechanics Coordinate System
+   ========================================================================== */
+.app-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    height: 48px;
+    width: 100%;
+}
+
+.header-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0c1a30;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s ease;
+    opacity: 1;
+}
+
+.header-title.hide-title {
+    opacity: 0;
+    transform: translateX(-8px);
+    pointer-events: none;
+}
+
+.search-wrapper {
+    position: absolute;
+    left: 6px;
+    right: 52px;
+    opacity: 0;
+    transform: translateX(10px);
+    pointer-events: none;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-wrapper.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+#search-input {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid rgba(0,0,0,0.03);
+    background-color: #f1f7fa;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    outline: none;
+    box-shadow: inset 1px 1.5px 3px rgba(12, 26, 54, 0.06);
+    transition: all 0.2s ease;
+}
+
+#search-input:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(0, 124, 230, 0.25);
+}
+
+/* ✅ Search/close button — fully circular */
+.search-button {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #f1f7fa;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #2b3a4a;
+    box-shadow: 0 4px 10px rgba(150, 175, 195, 0.3);
+    z-index: 5;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.search-button:hover {
+    background-color: #e2eff5;
+    box-shadow: 0 5px 14px rgba(150, 175, 195, 0.4);
+}
+
+.search-button:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+/* ==========================================================================
+   4. Dashboard Cards Layout Systems
+   ========================================================================== */
+.balance-label {
+    font-size: 0.78rem;
+    color: #556a80;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.balance-amount {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #0c1a30;
+    margin-bottom: 16px;
+    letter-spacing: -0.8px;
+}
+
+.balance-meta-grid {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgba(255,255,255,0.4);
+    padding: 10px 4px;
+    border-radius: 16px;
+}
+
+.meta-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+}
+.meta-column:first-child { border-right: 1px solid rgba(0,0,0,0.06); }
+
+.meta-label {
+    font-size: 0.72rem;
+    color: #657b92;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+.meta-value { font-size: 0.92rem; }
+
+/* --- Analytics Graph --- */
+.graph-display {
+    height: 105px;
+    margin: 14px 0 16px 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: rgba(255,255,255,0.25);
+}
+
+.spending-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.spending-tags-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+}
+
+.spend-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 2px;
+    border-radius: 12px;
+    color: #ffffff;
+    box-shadow: 0 3px 6px rgba(12, 26, 54, 0.12);
+}
+
+.tag-name {
+    font-size: 0.6rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+.tag-price { font-size: 0.75rem; font-weight: 800; }
+
+.tag-blue { background-color: #0055b8; }
+.tag-green { background-color: #00b01e; }
+.tag-lime { background-color: #a4b800; }
+.tag-orange { background-color: #cc2a00; }
+.tag-grey { background-color: #6b7785; }
+
+.budget-stack, .transaction-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* --- Selection Checkboxes Layout Transformations --- */
+.item-selection-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 0;
+    transition: gap 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item-selection-wrapper.show-checkbox {
+    gap: 10px;
+}
+
+.item-delete-checkbox {
+    width: 0;
+    height: 18px;
+    opacity: 0;
+    cursor: pointer;
+    accent-color: #e02d2d;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.item-selection-wrapper.show-checkbox .item-delete-checkbox {
+    width: 18px;
+    opacity: 1;
+}
+
+.budget-progress-track {
+    flex: 1;
+    background-color: #e2eff5;
+    height: 38px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 1px 1.5px 3px rgba(0,0,0,0.05);
+    animation: slideIn 0.2s ease-out;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #007ce6 0%, #3399ff 100%);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 14px;
+    border-radius: 14px;
+    box-shadow: 2px 0 6px rgba(0, 85, 184, 0.2);
+    white-space: nowrap;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-ratio {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #2b3a4a;
+    z-index: 2;
+}
+
+.transaction-pill {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 12px 14px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 2px 6px rgba(150, 175, 195, 0.15);
+    animation: slideIn 0.2s ease-out;
+}
+
+.tx-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e2a38;
+}
+
+.tx-amount { 
+    font-size: 0.85rem; 
+}
+
+.no-results {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8294a5;
+    padding: 16px 0;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   5. Overlay Modals Architectural Infrastructure
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(12, 26, 48, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    padding: 20px;
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-card {
+    background-color: #f1f7fa;
+    width: 100%;
+    max-width: 345px;
+    border-radius: 28px;
+    padding: 24px 20px;
+    box-shadow: 
+        0 20px 45px rgba(12, 26, 48, 0.25), 
+        inset 1px 1px 2px rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.open .modal-card {
+    transform: scale(1) translateY(0);
+}
+
+.modal-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0c1a30;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.modal-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.modal-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #556a80;
+    padding-left: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+
+.modal-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(0,0,0,0.02);
+    background-color: #e2eff5;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    outline: none;
+    color: #0c1a30;
+    font-weight: 500;
+    box-shadow: inset 1px 1.5px 3px rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+}
+
+.modal-group input:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px #007ce6;
+}
+
+.modal-toggle-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background-color: #e2eff5;
+    padding: 4px;
+    border-radius: 50px;
+}
+
+.toggle-btn {
+    border: none;
+    background: transparent;
+    padding: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #556a80;
+    transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+    background-color: #ffffff;
+    color: #0c1a30;
+    box-shadow: 0 3px 8px rgba(12, 26, 48, 0.08);
+}
+
+.modal-category-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cat-pill {
+    border: none;
+    background-color: #e2eff5;
+    color: #3f5166;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cat-pill:hover { background-color: #d6e5ed; }
+.cat-pill[data-cat="bills"].active { background-color: #0055b8; color: #ffffff; }
+.cat-pill[data-cat="food"].active { background-color: #00b01e; color: #ffffff; }
+.cat-pill[data-cat="transport"].active { background-color: #a4b800; color: #ffffff; }
+.cat-pill[data-cat="rent"].active { background-color: #cc2a00; color: #ffffff; }
+.cat-pill[data-cat="others"].active { background-color: #6b7785; color: #ffffff; }
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.action-btn {
+    border: none;
+    padding: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.action-btn:active { transform: scale(0.96); }
+.action-btn.cancel { background-color: #e2eff5; color: #445566; }
+.action-btn.cancel:hover { background-color: #d6e5ed; }
+
+.action-btn.save {
+    background-color: #00e68a;
+    color: #003620;
+    box-shadow: 0 4px 12px rgba(0, 230, 138, 0.25);
+}
+.action-btn.save:hover { background-color: #00ff99; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
